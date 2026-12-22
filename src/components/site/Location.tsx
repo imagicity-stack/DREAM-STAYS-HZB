@@ -36,7 +36,7 @@ export function Location({ heading, intro, contact, placeholders, as = "h2" }: {
       </div>
       <div ref={box} className="relative min-h-[24rem] overflow-hidden bg-sage-pale lg:min-h-0">
         {contact.mapEmbedUrl ? (near ? <iframe title="Map showing Dream Stays" src={contact.mapEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0" /> : null)
-          : <div className="slot tone-sage" style={{ "--zoom": "130%" } as React.CSSProperties}>{placeholders ? <span className="absolute bottom-4 left-5 z-10 text-[0.85rem]">Map space: add the Google Maps embed link in Settings</span> : null}</div>}
+          : <div className="slot tone-sage" style={{ "--zoom": 130 } as React.CSSProperties}>{placeholders ? <span className="absolute bottom-4 left-5 z-10 text-[0.85rem]">Map space: add the Google Maps embed link in Settings</span> : null}</div>}
       </div>
     </section>
   );

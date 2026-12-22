@@ -70,9 +70,9 @@
   .dashed-rows > *::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; opacity: 0.6; background: repeating-linear-gradient(to right, currentColor 0 5px, transparent 5px 11px); }
   .dashed-rows.closed > *:last-child::after { content: ""; position: absolute; inset: auto 0 0 0; height: 1px; opacity: 0.6; background: repeating-linear-gradient(to right, currentColor 0 5px, transparent 5px 11px); }
 
-  .slot { position: absolute; inset: 0; overflow: hidden; }
+  .slot { position: absolute; inset: 0; overflow: hidden; container-type: size; }
   .slot::before { content: ""; position: absolute; inset: 0; background: url("/images/linen.webp"); mix-blend-mode: overlay; }
-  .slot::after { content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0.3; mask: url("/images/contours.svg") var(--at, 50% 50%) / var(--zoom, 180%) no-repeat; -webkit-mask: url("/images/contours.svg") var(--at, 50% 50%) / var(--zoom, 180%) no-repeat; }
+  .slot::after { content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0.3; mask: url("/images/contours.svg") var(--at, 50% 50%) / max(calc(var(--zoom, 180) * 1cqw), 200cqh) no-repeat; -webkit-mask: url("/images/contours.svg") var(--at, 50% 50%) / max(calc(var(--zoom, 180) * 1cqw), 200cqh) no-repeat; }
   .tone-forest { background: linear-gradient(160deg, #35513f, #22382d 70%); color: #b9c4ab; }
   .tone-sage { background: linear-gradient(160deg, #b7c0ac, #93a088); color: #34503f; }
   .tone-sand { background: linear-gradient(160deg, #e2d8c6, #cdbfa6); color: #7c6148; }
@@ -96,7 +96,7 @@
    visitor has not asked for reduced motion. Without it everything is visible. */
 .motion [data-reveal] { opacity: 0; transform: translateY(26px); }
 .motion [data-reveal="in"] { opacity: 1; transform: none; transition: opacity 0.9s var(--ease-arrive), transform 1.1s var(--ease-arrive); transition-delay: var(--delay, 0ms); }
-.motion [data-reveal-clip] { clip-path: inset(100% 0 0 0); }
+.motion [data-reveal-clip] { overflow: clip; clip-path: inset(100% 0 0 0); }
 .motion [data-reveal-clip] > * { transform: scale(1.14); }
 .motion [data-reveal-clip="in"] { clip-path: inset(0); transition: clip-path 1.3s var(--ease-curtain); transition-delay: var(--delay, 0ms); }
 .motion [data-reveal-clip="in"] > * { transform: none; transition: transform 1.8s var(--ease-arrive); transition-delay: var(--delay, 0ms); }

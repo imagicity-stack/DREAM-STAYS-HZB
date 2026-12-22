@@ -22,7 +22,8 @@ interface Data {
 }
 const percent = (n: number | null) => (n === null ? "No data" : `${Math.round(n * 100)}%`);
 
-export const actionText = (a: string) => a.replace(/[._]/g, " ").replace(/^./, (c) => c.toUpperCase());
+const NAMES: Record<string, string> = { "payment.payment": "Payment recorded", "payment.refund": "Refund recorded", "login.success": "Signed in", "login.denied": "Sign-in refused", logout: "Signed out", "export.csv": "CSV exported", "booking.status": "Booking status changed" };
+export const actionText = (a: string) => NAMES[a] ?? a.replace(/[._]/g, " ").replace(/^./, (c) => c.toUpperCase());
 
 function Figure({ label, value, note, href }: { label: string; value: React.ReactNode; note?: string; href?: string }) {
   const inner = <><dt className="text-[0.9rem] text-charcoal/80">{label}</dt><dd className="font-serif text-[2.1rem] leading-tight text-forest tabular-nums">{value}</dd>{note ? <dd className="text-[0.85rem] text-charcoal/75">{note}</dd> : null}</>;

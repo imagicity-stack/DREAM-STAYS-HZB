@@ -15,5 +15,5 @@ export const invalid = (message: string, details?: unknown) => new AppError(422,
 export const unavailable = () =>
   new AppError(503, "service_unavailable", "We could not reach the reservation system. Nothing was saved. Please try again.");
 /** A slow write may still finish, so this never claims that nothing was saved. Every retry is safe. */
-export const timedOut = () =>
-  new AppError(503, "service_unavailable", "We could not reach the reservation system, so we cannot confirm this was saved. Please try again.");
+export const timedOut = (reading = false) =>
+  new AppError(503, "service_unavailable", reading ? "We could not reach the reservation system. Please try again." : "We could not reach the reservation system, so we cannot confirm this was saved. Please try again.");

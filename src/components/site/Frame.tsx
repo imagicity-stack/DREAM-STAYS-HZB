@@ -37,7 +37,7 @@ export function Frame({ slot, media, tone = "sage", view = 0, label, priority, c
   ) : config.fallback ? (
     <Image src={config.fallback} alt="" fill sizes={sizes ?? config.sizes} preload={priority} className="object-cover" style={{ objectPosition: `${config.focal[0]}% ${config.focal[1]}%` }} />
   ) : (
-    <div className={cx("slot", `tone-${tone}`)} style={{ "--at": VIEWS[view % VIEWS.length], "--zoom": `${170 + (view % 3) * 45}%` } as React.CSSProperties}>
+    <div className={cx("slot", `tone-${tone}`)} style={{ "--at": VIEWS[view % VIEWS.length], "--zoom": 170 + (view % 3) * 45 } as React.CSSProperties}>
       {label ? <span className="absolute bottom-3 left-4 right-4 z-10 text-[0.82rem] leading-snug opacity-90">{label}</span> : null}
     </div>
   );

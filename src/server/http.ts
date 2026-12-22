@@ -45,7 +45,7 @@ export async function readJson(req: Request, limit = 400_000): Promise<unknown> 
 export function publicRoute<P = unknown>(handler: (req: Request, params: P) => Promise<unknown>) {
   return async (req: Request, ctx: { params: Promise<P> }) => {
     try {
-      const result = await withDeadline(handler(req, await ctx.params), 25_000);
+      const result = await withDeadline(handler(req, await ctx.params), 12_000, req.method === "GET");
       return result instanceof Response ? result : NextResponse.json(result, { headers: { "Cache-Control": "no-store" } });
     } catch (error) {
       return errorResponse(error);
@@ -66,7 +66,7 @@ export function adminRoute<P = Record<string, string>>(
   capability: Capability | null,
   level: Exclude<Level, "none">,
   handler: (ctx: AdminContext<P>) => Promise<unknown>,
-  deadline = 25_000,
+  deadline?: number,
 ) {
   return async (req: Request, ctx: { params: Promise<P> }) => {
     try {
@@ -82,7 +82,8 @@ export function adminRoute<P = Record<string, string>>(
           query: new URL(req.url).searchParams,
           body: async (schema) => schema.parse(await readJson(req)),
         }),
-        deadline,
+        deadline ?? (req.method === "GET" ? 12_000 : 20_000),
+        req.method === "GET",
       );
       return result instanceof Response
         ? result

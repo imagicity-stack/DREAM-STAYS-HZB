@@ -37,13 +37,13 @@ export const bucket = () => getStorage(app()).bucket();
 export const appCheck = () => getAppCheck(app());
 
 /** The Admin SDK keeps retrying for a minute or more. Guests should hear about an outage sooner. */
-export async function withDeadline<T>(work: Promise<T>, ms = 12_000): Promise<T> {
+export async function withDeadline<T>(work: Promise<T>, ms = 12_000, reading = false): Promise<T> {
   let timer: NodeJS.Timeout | undefined;
   try {
     return await Promise.race([
       work,
       new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(timedOut()), ms);
+        timer = setTimeout(() => reject(timedOut(reading)), ms);
       }),
     ]);
   } finally {
