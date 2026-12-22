@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// Every write goes through the Next.js server, which uses the Admin SDK and
+// bypasses these rules after checking the session, role and input. Browsers
+// therefore get no write access at all.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function staff() {
+      return get(/databases/$(database)/documents/admins/$(request.auth.uid)).data;
+    }
+    function isStaff() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && staff().active == true;
+    }
+    function hasRole(roles) {
+      return isStaff() && staff().role in roles;
+    }
+
+    // Published website content.
+    match /websiteContent/{id} { allow read: if resource.data.status == 'published'; }
+    match /seoSettings/{id}    { allow read: if resource.data.status == 'published'; }
+    match /amenities/{id}      { allow read: if resource.data.status == 'published'; }
+    match /experiences/{id}    { allow read: if resource.data.status == 'published'; }
+    match /destinations/{id}   { allow read: if resource.data.status == 'published'; }
+    match /gallery/{id}        { allow read: if resource.data.status == 'published'; }
+    match /media/{id}          { allow read: if resource.data.status == 'published'; }
+    match /rooms/{id}          { allow read: if resource.data.status == 'published' && resource.data.get('hidden', false) != true; }
+    match /testimonials/{id}   { allow read: if resource.data.status == 'published'; }
+    match /offers/{id}         { allow read: if resource.data.status == 'published' && resource.data.active == true; }
+    match /settings/{id} {
+      allow read: if id in ['contact', 'booking'] && resource.data.status == 'published';
+    }
+
+    // Live refresh signal for signed-in staff. It holds a timestamp and nothing else.
+    match /signals/operations {
+      allow get: if hasRole(['super_admin', 'manager', 'receptionist', 'content_editor']);
+    }
+
+    // admins, users, bookings, enquiries, guests, payments, roomInventory,
+    // coupons, contentVersions, activityLogs, notifications, followUps,
+    // review moderation and everything else stay closed.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

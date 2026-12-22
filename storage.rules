@@ -1,0 +1,30 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isEditor() {
+      return request.auth != null && request.auth.token.role in ['super_admin', 'manager', 'content_editor'];
+    }
+
+    // Editors upload into their own private inbox. The server checks the real
+    // file type, builds the WebP versions and moves the result into place.
+    match /dream-stays/_incoming/{uid}/{file} {
+      allow create: if isEditor()
+        && request.auth.uid == uid
+        && !('visibility' in request.resource.metadata)
+        && request.resource.size > 0
+        && (
+          (request.resource.contentType.matches('image/(jpeg|png|webp|avif)') && request.resource.size <= 25 * 1024 * 1024)
+          || (request.resource.contentType.matches('video/(mp4|webm)') && request.resource.size <= 200 * 1024 * 1024)
+        );
+      allow read, update, delete: if false;
+    }
+
+    // Published files only. The server sets this metadata when content goes live.
+    // Unchecked uploads stay private whatever their metadata says.
+    match /dream-stays/{folder}/{path=**} {
+      allow get: if folder != '_incoming' && resource.metadata.visibility == 'published';
+      allow list, write: if false;
+    }
+  }
+}
