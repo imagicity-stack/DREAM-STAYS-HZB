@@ -1,4 +1,7 @@
 import { z } from "zod";
+
+// Zod probes for eval to speed itself up, which the site's security policy blocks.
+z.config({ jitless: true });
 import { normalisePhone } from "./format";
 
 /** The same contact checks run in the browser and on the server. */

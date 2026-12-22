@@ -7,6 +7,7 @@ const TARGETS = "[data-reveal],[data-reveal-clip],[data-reveal-lines],[data-draw
 /**
  * Site-wide motion. IntersectionObserver owns entrances, GSAP owns anything
  * tied to scroll position, and Lenis smooths the wheel on desktop only.
+ * Phones skip GSAP and Lenis entirely, because none of their scenes run there.
  * Everything is torn down when the route changes.
  */
 export function Motion() {
@@ -34,7 +35,7 @@ export function Motion() {
   }, [pathname]);
 
   useEffect(() => {
-    if (!document.documentElement.classList.contains("motion")) return;
+    if (!document.documentElement.classList.contains("motion") || !matchMedia("(min-width: 768px)").matches) return;
     let cancelled = false;
     let stop = () => {};
     (async () => {
@@ -57,7 +58,6 @@ export function Motion() {
           const amount = Number(el.dataset.drift);
           gsap.fromTo(el, { yPercent: amount }, { yPercent: -amount, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
         });
-        gsap.to("[data-progress]", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
       });
       stop = () => {
         ctx.revert();
@@ -68,5 +68,5 @@ export function Motion() {
     return () => { cancelled = true; stop(); };
   }, [pathname]);
 
-  return <div data-progress aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left scale-x-0 bg-gold" />;
+  return <div aria-hidden="true" className="progress fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gold" />;
 }

@@ -11,14 +11,17 @@ export function useScene(ref: RefObject<HTMLElement | null>, query: string, buil
     if (!root || !document.documentElement.classList.contains("motion")) return;
     let cancelled = false;
     let revert = () => {};
-    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
+    const mq = matchMedia(query);
+    const load = () => { if (!mq.matches) return; mq.removeEventListener("change", load); void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
       if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
       const mm = gsap.matchMedia(root);
       mm.add(query, () => build(gsap, ScrollTrigger, root));
       revert = () => mm.revert();
-    });
-    return () => { cancelled = true; revert(); };
+    }); };
+    mq.addEventListener("change", load);
+    load();
+    return () => { cancelled = true; mq.removeEventListener("change", load); revert(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 }

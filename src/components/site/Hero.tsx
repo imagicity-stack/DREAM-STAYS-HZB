@@ -75,7 +75,7 @@ export function Hero({ hero, placeholders }: { hero: SiteData["hero"]; placehold
         {slides.length > 1 ? (
           <div className="flex items-center gap-1">
             <button type="button" className="grid size-11 place-items-center" onClick={() => setPlaying(!playing)} aria-label={playing ? "Pause the slides" : "Play the slides"}>{playing ? <Pause size={17} aria-hidden /> : <Play size={17} aria-hidden />}</button>
-            <button type="button" className="min-h-11 whitespace-nowrap px-2 tabular-nums" onClick={() => setIndex((index + 1) % slides.length)} aria-label={`Photo ${index + 1} of ${slides.length}. Show the next one`}>{index + 1} / {slides.length}</button>
+            <button type="button" className="min-h-11 whitespace-nowrap px-2 tabular-nums" onClick={() => setIndex((index + 1) % slides.length)} aria-label={`${index + 1} / ${slides.length}, show the next photo`}>{index + 1} / {slides.length}</button>
           </div>
         ) : null}
       </div>
