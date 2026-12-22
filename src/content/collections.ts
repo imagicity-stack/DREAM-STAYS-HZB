@@ -30,7 +30,7 @@ export interface SingletonDef {
 const AMENITY_ICONS = [
   ["wifi", "Wi-Fi"], ["bed", "Bed"], ["snowflake", "Air conditioning"], ["tv", "Television"], ["car", "Parking"],
   ["utensils", "Kitchen"], ["sparkles", "Housekeeping"], ["zap", "Backup power"], ["trees", "Outdoor seating"],
-  ["droplets", "Hot water"], ["laptop", "Workspace"], ["shield", "Security"], ["bath", "Bathroom"], ["coffee", "Tea and coffee"],
+  ["droplets", "Hot water"], ["laptop", "Workspace"], ["shield", "Security"], ["bath", "Bathroom"], ["coffee", "Tea and coffee"], ["dices", "Indoor games"], ["flame", "Barbecue"],
 ].map(([value, label]) => ({ value: value!, label: label! }));
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"].map((label, i) => ({
