@@ -69,6 +69,7 @@ The site also runs with no Firebase settings. It shows the starter text, and eve
 | `npm run test:integration` | Reservations and money, in the emulators |
 | `npm run test:http` | Every role against every protected route. Needs the emulators and the app running |
 | `npm run seed` | Adds starter content as private drafts. Safe to repeat |
+| `npm run import:property` | Adds the owner's real photos and contact details as private drafts. Fills gaps only |
 | `npm run admin:create` | Adds or repairs a Super Admin |
 
 ## Where things are

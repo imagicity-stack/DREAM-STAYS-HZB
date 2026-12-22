@@ -56,6 +56,14 @@ The second command prints a one-time link for choosing a password. After that, a
 
 `seed` adds drafts only. Nothing appears on the site as approved content until somebody presses Publish.
 
+Then load the photos and contact details from the property's previous website:
+
+```bash
+npm run import:property
+```
+
+These are drafts too. It fills empty fields only, so it never overwrites text or photos your staff have chosen, and it can be run again. Before publishing, check the phone numbers, email, address and map, and switch on only the amenities guests really get. Photos must be published as well as the pages that use them. Room names, rates, limits and timings are not included, because the old site had no reliable ones.
+
 ## 7. App Check
 
 App Check helps stop scripts from flooding the enquiry form.

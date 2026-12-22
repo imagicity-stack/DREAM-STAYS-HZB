@@ -18,6 +18,7 @@
     "test:http": "vitest run --project http",
     "emulators": "firebase emulators:start --only auth,firestore,storage --project demo-dream-stays",
     "seed": "tsx scripts/seed.ts",
+    "import:property": "node --conditions=react-server --import tsx scripts/import-property.ts",
     "admin:create": "tsx scripts/create-admin.ts"
   },
   "dependencies": {
